@@ -1,0 +1,12 @@
+{
+  "mode": "Both",
+  "speeds": [
+    108,
+    97.2,
+    86.4
+  ],
+  "duration": 32,
+  "sites": 3,
+  "spacing": 500,
+  "gap": 2
+}
