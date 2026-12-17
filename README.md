@@ -34,6 +34,21 @@ For ML recommendations, install pandas, numpy, scikit-learn and joblib, run `pyt
 
 </details>
 
+## Run a comparison
+
+From the repository root after [setting up Ubuntu and the simulator](docs/setup.md), run
+
+```bash
+source .venv/bin/activate
+python scripts/nexus_v3.py
+```
+
+Choose **3** to run both policies on the same two-cell route. For traffic and per-user statistics, run `python scripts/nexus_multi.py` separately.
+
+![Terminal startup and saved results from the earlier threshold-53 experiment](docs/media/terminal.gif)
+
+*Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
+
 ## Benchmark
 
 Each of 50 mobility and traffic configurations ran with two random runs. Within each pair, the route, traffic settings and random run number stayed the same. Only the handover policy changed.
@@ -90,22 +105,6 @@ This run used 500 m spacing and three different starting positions. It cannot is
 The terminal and batch scripts generate C++ scenarios in the simulator's scratch directory. The three measurement paths answer different questions. UE traces show when the serving cell changed, FlowMonitor counts received IP packets, and Wireshark shows what the sender transmitted.
 
 [Detailed architecture](docs/media/architecture.svg) · [Threshold sweep](docs/measurements.md#threshold-study) · [Wireshark graphs](results/wireshark/)
-
-## Run a comparison
-
-From the repository root after [setting up Ubuntu and the simulator](docs/setup.md), run
-
-```bash
-source .venv/bin/activate
-python scripts/nexus_v3.py
-```
-
-Choose **3** to run both policies on the same two-cell route. For traffic and per-user statistics, run `python scripts/nexus_multi.py` separately.
-
-![Terminal startup and saved results from the earlier threshold-53 experiment](docs/media/terminal.gif)
-
-*Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
-
 
 
 ---
