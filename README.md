@@ -1,10 +1,8 @@
-![NEXUS-5G · 5G handover experiments with ns-3.49 and 5G-LENA v5.3](docs/media/nexus.svg)
+![A vehicle switches from the green serving cell to the cyan target cell at 108 km/h](docs/media/handover.gif)
 
 [Open the lab](#dashboard) · [Benchmark](#benchmark) · [Architecture](#architecture) · [Setup](docs/setup.md) · [Measurements](docs/measurements.md)
 
 **A3 delivered 28,237 more packets than A2/A4 across 100 matched trials.** A3 had lower loss in 94 trials. Could a model predict the six exceptions? Our Random Forest chose A3 every time in validation, so it matched the best fixed policy.
-
-![A vehicle switches from the green serving cell to the cyan target cell at 108 km/h](docs/media/handover.gif)
 
 *Two-cell A3 replay. The switch is slowed down to show the measured 4.070 ms interval. The vehicle and coverage graphics are illustrative.*
 
@@ -93,9 +91,6 @@ The terminal and batch scripts generate C++ scenarios in the simulator's scratch
 
 [Detailed architecture](docs/media/architecture.svg) · [Threshold sweep](docs/measurements.md#threshold-study) · [Wireshark graphs](results/wireshark/)
 
-<details>
-<summary>Run the terminal comparison and see the original recording</summary>
-
 ## Run a comparison
 
 From the repository root after [setting up Ubuntu and the simulator](docs/setup.md), run
@@ -111,7 +106,7 @@ Choose **3** to run both policies on the same two-cell route. For traffic and pe
 
 *Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
 
-</details>
+
 
 ---
 
