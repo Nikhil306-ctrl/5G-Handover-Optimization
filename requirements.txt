@@ -16,8 +16,10 @@ joblib==1.6.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 kiwisolver==1.5.1
+markdown-it-py==4.4.0
 MarkupSafe==3.0.4
 matplotlib==3.11.2
+mdurl==0.1.2
 narwhals==2.31.0
 numpy==2.5.5
 packaging==26.4
@@ -27,11 +29,14 @@ plotly==7.2.0
 protobuf==7.37.0
 pyarrow==26.0.1
 pydeck==0.9.4
+pyfiglet==1.0.4
+Pygments==2.21.0
 pyparsing==3.3.4
 python-dateutil==4.0.0
 python-multipart==0.0.36
 referencing==0.37.0
 requests==2.34.2
+rich==15.0.0
 rpds-py==2026.9.1
 scikit-learn==1.10.0
 scipy==1.18.1
