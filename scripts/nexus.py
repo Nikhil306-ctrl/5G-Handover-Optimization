@@ -34,7 +34,7 @@ int main(int argc, char* argv[]){
     Simulator::ScheduleNow(&ClockTick);''')
     sub(r'nrHelper->SetHandoverAlgorithmType\(','''if(a2){
         nrHelper->SetHandoverAlgorithmType("ns3::NrA2A4RsrpHandoverAlgorithm");
-        nrHelper->SetHandoverAlgorithmAttribute("ServingCellThreshold", UintegerValue(53));
+        nrHelper->SetHandoverAlgorithmAttribute("ServingCellThreshold", UintegerValue(63));
         nrHelper->SetHandoverAlgorithmAttribute("NeighbourCellOffset", UintegerValue(1));
     } else {
     nrHelper->SetHandoverAlgorithmType(''')
@@ -99,7 +99,7 @@ def main():
         print()
     panel('NEXUS-5G    /    HANDOVER LAB     •     NR')
     print('  1   A3-RSRP       1.5 dB hysteresis  /  128 ms trigger')
-    print('  2   A2/A4-RSRP    threshold 53       /  offset 1')
+    print('  2   A2/A4-RSRP    threshold 63       /  offset 1')
     print('  3   Compare both on the same route')
     print('  4   Original system checks\n  Q   Exit')
     choice=input(ink('  Select [3] › ',cyan)).strip().lower() or '3'
