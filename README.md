@@ -1,30 +1,16 @@
-# NEXUS-5G
-
-**How does the choice of handover algorithm affect packet delivery as vehicles move between 5G cells?**
-
-[Run the experiment](docs/setup.md) · [Architecture](#architecture) · [Measurements](docs/measurements.md) · [Raw results](results/multi-20261217-172533-160198/)
-
 ![A vehicle switches from the green serving cell to the cyan target cell at 108 km/h](docs/media/handover.gif)
+
+[Open the lab](#dashboard) · [Benchmark](#benchmark) · [Architecture](#architecture) · [Setup](docs/setup.md) · [Measurements](docs/measurements.md)
+
+**A3 delivered 28,237 more packets than A2/A4 across 100 matched trials.** A3 had lower loss in 94 trials. Could a model predict the six exceptions? Our Random Forest chose A3 every time in validation, so it matched the best fixed policy.
 
 *Two-cell A3 replay. The switch is slowed down to show the measured 4.070 ms interval. The vehicle and coverage graphics are illustrative.*
 
-NEXUS-5G compares A3-RSRP and A2/A4-RSRP using ns-3.49 and 5G-LENA v5.3. A moving user receives UDP traffic while the simulator records cell changes, packet delivery and delay. The same route runs under each policy.
+## Dashboard
 
-## Which policy delivered more packets?
+![V4.1 replay at 7.9 seconds. Two vehicles have switched to cell 2 and one remains on cell 1.](docs/media/replay.png)
 
-**A3 had lower packet loss in 94 of 100 matched trials.** A2/A4 won the other six. We tested 50 configurations twice, running both policies for each trial. The 200 simulations produced 600 per-user records.
-
-| Policy | Mean loss across trials | Total packets lost |
-|---|---:|---:|
-| A3-RSRP | **2.4723%** | **212,857** |
-| A2/A4-RSRP | 2.8264% | 241,094 |
-| Random Forest selector | **2.4723%** | **212,857** |
-
-The Random Forest used speed, tower spacing, starting position shift and UDP interval to choose one policy before each run. We kept both repeats of each configuration together in five-fold validation. The model chose A3 in every held-out trial, matching the best fixed policy. **We measured no additional reduction in loss from ML.**
-
-[Paired trials](datasets/benchmark200-928d156960/pairs.csv) · [Validation results](results/ml-20261217-181818-194997/comparison.csv) · [Predictions](results/ml-20261217-181818-194997/predictions.csv)
-
-## Explore the dashboard
+At **7.9 seconds**, UE 6 is still on Cell 1. Its dotted line previews the switch that starts at **8.928 seconds**. The cards below the replay summarize the full run. [Inspect the recorded events](results/multi-20261217-172533-160198/events.csv).
 
 From the configured Ubuntu environment, start [Dashboard V4.1](dashboard/nexus_v41.py) from the repository root.
 
@@ -39,7 +25,45 @@ Open [localhost:8765](http://localhost:8765) and keep the terminal running.
 - **Simulation** runs ns-3 with custom towers, speeds, spacing and UDP load. Choose **Compare both** to test both policies on the same route.
 - **Research** compares loss, delay and throughput. Expand individual vehicle results or click an event to inspect it in Demo.
 
+<details>
+<summary>View the Research screen and enable ML recommendations</summary>
+
+![Research screen showing the selected run and the separate 200-run reference benchmark](docs/media/study.png)
+
 For ML recommendations, install pandas, numpy, scikit-learn and joblib, run `python scripts/nexus_train.py` on the included benchmark, then launch the dashboard with `--model` followed by the path to your locally trained `selector.joblib`. Use **ML preset** to load compatible settings. Only load trusted models.
+
+</details>
+
+## Benchmark
+
+Each of 50 mobility and traffic configurations ran with two random runs. Within each pair, the route, traffic settings and random run number stayed the same. Only the handover policy changed.
+
+![100 pairs ranked by packet loss difference. Six favour A2/A4 and 94 favour A3.](docs/media/pairs.svg)
+
+Each bar represents one pair, ordered by the difference in loss. Positive values favour A3. In all six configurations where A2/A4 won once, A3 won the other repeat.
+
+### How traffic load affected delivery
+
+![Mean loss at 1 ms was 4.516% for A3 and 5.063% for A2/A4. At 2 ms it was 0.429% and 0.590%.](docs/media/load.svg)
+
+Both policies recorded higher mean loss in the 1 ms group. These groups also differ in scenario settings, so their averages alone cannot isolate the effect of traffic load.
+
+### Can ML improve policy selection?
+
+| Policy | Mean loss across trials | Total packets lost |
+|---|---:|---:|
+| A3-RSRP | **2.4723%** | **212,857** |
+| A2/A4-RSRP | 2.8264% | 241,094 |
+| Random Forest selector | **2.4723%** | **212,857** |
+
+The Random Forest used speed, tower spacing, starting position shift and UDP interval to choose one policy before each run. We kept both repeats of each configuration together in five-fold validation. The model chose A3 in every held-out trial, matching the best fixed policy. **We measured no additional reduction in loss from ML.**
+
+[Paired trials](datasets/benchmark200-928d156960/pairs.csv) · [Validation results](results/ml-20261217-181818-194997/comparison.csv) · [Predictions](results/ml-20261217-181818-194997/predictions.csv)
+
+Mean loss weights each trial equally. Total lost packets give more weight to trials that sent more traffic. Both metrics cover the entire traffic window, including periods between handovers.
+
+<details>
+<summary>Explore the three-vehicle example and per-user measurements</summary>
 
 ## What changed with three vehicles?
 
@@ -57,11 +81,15 @@ Both policies completed all six observed handovers. A3 delivered **12 more packe
 
 This run used 500 m spacing and three different starting positions. It cannot isolate the effect of speed. In the [six-case pilot](datasets/pilot-e9c7a5fd43/summary.csv), A3 had lower loss in five cases. A2/A4 had lower loss in the 450 m case. The larger benchmark above evaluates whether that advantage was predictable.
 
+</details>
+
 ## Architecture
 
-![Python launches the C++ simulation. UE traces measure handovers, FlowMonitor measures IP delivery, and sender captures feed Wireshark.](docs/media/architecture.svg)
+![Experiment workflow from configuration to simulation, packet measurement and evaluation](docs/media/workflow.svg)
 
 The terminal and batch scripts generate C++ scenarios in the simulator's scratch directory. The three measurement paths answer different questions. UE traces show when the serving cell changed, FlowMonitor counts received IP packets, and Wireshark shows what the sender transmitted.
+
+[Detailed architecture](docs/media/architecture.svg) · [Threshold sweep](docs/measurements.md#threshold-study) · [Wireshark graphs](results/wireshark/)
 
 ## Run a comparison
 
@@ -77,5 +105,9 @@ Choose **3** to run both policies on the same two-cell route. For traffic and pe
 ![Terminal startup and saved results from the earlier threshold-53 experiment](docs/media/terminal.gif)
 
 *Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
+
+
+
+---
 
 **Nikhil Vijapur** · Wireless and Mobile Networks · KLE Technological University, Belagavi
