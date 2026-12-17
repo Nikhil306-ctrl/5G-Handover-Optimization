@@ -1,0 +1,8 @@
+{
+  "data": "datasets/benchmark200-928d156960",
+  "pairs_sha256": "3783ce1a996525d029cef732a8f1d199d5531e01a47bfaf2fb05547df104449a",
+  "sklearn": "1.10.0",
+  "seed": 43,
+  "validation": "5-fold grouped by configuration",
+  "metric": "Mean packet loss percent across paired cases"
+}

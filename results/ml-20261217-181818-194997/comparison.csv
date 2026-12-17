@@ -1,0 +1,4 @@
+policy,mean_loss_pct,lost_packets
+Always A3,2.4722888888888885,212857
+Always A2-A4,2.8263666666666665,241094
+Random Forest,2.4722888888888885,212857
