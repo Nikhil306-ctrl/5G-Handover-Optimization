@@ -1,8 +1,18 @@
-![A vehicle switches from the green serving cell to the cyan target cell at 108 km/h](docs/media/handover.gif)
+# NEXUS-5G
+
+A 5G handover experiment comparing A3-RSRP and A2/A4-RSRP as vehicles move between cells.
 
 [Open the lab](#dashboard) · [Benchmark](#benchmark) · [Architecture](#architecture) · [Setup](docs/setup.md) · [Measurements](docs/measurements.md)
 
-**A3 delivered 28,237 more packets than A2/A4 across 100 matched trials.** A3 had lower loss in 94 trials. Could a model predict the six exceptions? Our Random Forest chose A3 every time in validation, so it matched the best fixed policy.
+## Terminal demonstration
+
+![Terminal startup and saved results from the earlier threshold-53 experiment](docs/media/terminal.gif)
+
+*Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
+
+## Handover animation
+
+![A vehicle switches from the green serving cell to the cyan target cell at 108 km/h](docs/media/handover.gif)
 
 *Two-cell A3 replay. The switch is slowed down to show the measured 4.070 ms interval. The vehicle and coverage graphics are illustrative.*
 
@@ -45,11 +55,9 @@ python scripts/nexus_v3.py
 
 Choose **3** to run both policies on the same two-cell route. For traffic and per-user statistics, run `python scripts/nexus_multi.py` separately.
 
-![Terminal startup and saved results from the earlier threshold-53 experiment](docs/media/terminal.gif)
-
-*Archive of the first terminal demo. Its A2/A4 threshold of 53 produced no handover. The current baseline uses 63. [See the threshold study](docs/measurements.md#threshold-study).*
-
 ## Benchmark
+
+**A3 delivered 28,237 more packets than A2/A4 across 100 matched trials.** A3 had lower loss in 94 trials. Could a model predict the six exceptions? Our Random Forest chose A3 every time in validation, so it matched the best fixed policy.
 
 Each of 50 mobility and traffic configurations ran with two random runs. Within each pair, the route, traffic settings and random run number stayed the same. Only the handover policy changed.
 
