@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470">
+<title>NEXUS-5G experiment architecture</title>
+<desc>Python selects a policy and launches an ns-3 scenario. Three separate instruments measure handovers, IP delivery and transmitted traffic.</desc>
+<rect width="1120" height="470" rx="22" fill="#081420"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#e9f6ff">
+<g fill="#102839" stroke="#32556d"><rect x="34" y="32" width="296" height="118" rx="16"/><rect x="394" y="32" width="332" height="118" rx="16"/><rect x="790" y="32" width="296" height="118" rx="16"/>
+<rect x="34" y="258" width="296" height="176" rx="16"/><rect x="394" y="258" width="332" height="176" rx="16"/><rect x="790" y="258" width="296" height="176" rx="16"/></g>
+<g stroke="#50efb3" stroke-width="3" fill="none"><path d="M330 91H388l-10 -8m10 8 -10 8 M790 91H732l10 -8m-10 8 10 8 M560 150V251l-8 -10m8 10 8 -10 M560 201H182V251l-8 -10m8 10 8 -10 M560 201H938V251l-8 -10m8 10 8 -10"/></g>
+<g font-size="23" font-weight="bold"><text x="182" y="77">Python launcher</text><text x="560" y="77" fill="#50efb3">ns-3 + 5G-LENA</text><text x="938" y="77">Handover policy</text>
+<text x="182" y="306">UE RRC traces</text><text x="560" y="306">FlowMonitor</text><text x="938" y="306">Sender PCAP</text></g>
+<g font-size="18" fill="#bad1df"><text x="182" y="114">Mobility and UDP load</text><text x="560" y="114">C++ radio and EPC simulation</text><text x="938" y="114">A3 or A2/A4</text>
+<text x="182" y="346">Start and completion</text><text x="560" y="346">Sent and received IP packets</text><text x="938" y="346">Frame size and timing</text></g>
+<g fill="#55d9ff" font-size="19"><text x="182" y="400">Handover timing</text><text x="560" y="400">Loss, rate, delay and jitter</text><text x="938" y="400">Wireshark I/O graph</text></g></g></svg>
