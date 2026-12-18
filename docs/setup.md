@@ -16,9 +16,13 @@ python scripts/nexus_v3.py
 
 Choose **3** for both policies, **L** for saved results or **Q** to exit. The launcher imports `scripts/nexus.py`. Keep both files together.
 
+## Replay recorded results without building ns-3
+
+On Linux or Ubuntu under WSL 2, a saved-data replay requires only Python 3 and a clone of the project. See the [dashboard quick start](../README.md#replay-the-included-results-no-simulator-build-required). Only build the simulator below if you intend to execute new simulations.
+
 ## New installation
 
-Clone this repository using a GitHub account with access. Skip any clone that is already present.
+Clone the public repository. Skip any clone that is already present.
 
 ```bash
 cd ~
@@ -65,4 +69,4 @@ For Wireshark, open a saved PCAP and filter with `udp.dstport == 9000`. In Stati
 - **No handover recorded** — inspect starts and completions separately. An empty delay means unavailable. Check the route and threshold before changing the configuration.
 - **Build stopped during linking** — stop duplicate builds, let the remaining process finish, then rerun the affected launcher. Reuse the existing build directory.
 - **Source marker missing** — the Python generators transform the C++ template by matching source text. Check local changes with `git diff -- simulations/handover.cc scripts/` before editing generated scratch files.
-- **Local dashboard** — follow the [V4.1 instructions](../README.md#explore-the-dashboard). Keep the terminal open.
+- **Local dashboard** — follow the [V4.1 instructions](../README.md#dashboard). Keep the terminal open.
